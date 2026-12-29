@@ -1,7 +1,7 @@
 import { hero, parade, button } from "./scenes.js";
 import { portrait } from "./actors.js";
 import { soundOn, setSound, play } from "./sound.js";
-import { t, he } from "./i18n.js";
+import { t, code } from "./i18n.js";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 // menu + sound
@@ -10,8 +10,10 @@ burger.addEventListener("click", () => { const o = nav.classList.toggle("open");
 const snd = $("#sound"), paint = () => { snd.setAttribute("aria-pressed", soundOn()); snd.setAttribute("aria-label", t(soundOn() ? "Sound is on" : "Sound is off")); };
 snd.addEventListener("click", () => { setSound(!soundOn()); paint(); play("pop2"); }); paint();
 
-// the other language: same page, same picture or list
-const lang = $("#lang"); lang.addEventListener("click", () => { lang.hash = location.hash; });
+// the other languages: same page, same picture or list
+const lang = $("#lang"); lang.addEventListener("click", (ev) => { const a = ev.target.closest("a"); if (a) a.hash = location.hash; });
+document.addEventListener("pointerdown", (ev) => { if (!lang.contains(ev.target)) lang.open = false; });
+lang.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && lang.open) { lang.open = false; $("summary", lang).focus(); } });
 
 // drawings
 if ($("#hero-stage")) hero($("#hero-stage"));
@@ -33,7 +35,7 @@ if (dlg) {
   const show = (i) => {
     cur = (i + EPS.length) % EPS.length; const e = EPS[cur];
     box.innerHTML = ""; const f = document.createElement("iframe");
-    f.src = `https://www.youtube-nocookie.com/embed/${e.id}?autoplay=1&rel=0&playsinline=1${he ? "&hl=he&cc_lang_pref=he" : ""}`; f.title = e.name;
+    f.src = `https://www.youtube-nocookie.com/embed/${e.id}?autoplay=1&rel=0&playsinline=1&hl=${code}&cc_lang_pref=${code}`; f.title = e.name;
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; box.append(f);
     $("h2", dlg).textContent = e.name; $(".where", dlg).textContent = e.where; $("p.desc", dlg).textContent = e.desc;
     $(".next", dlg).textContent = t("Next: {0}", EPS[(cur + 1) % EPS.length].name);
