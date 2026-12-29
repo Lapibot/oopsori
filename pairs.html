@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oops, Ori! | Find the pairs</title>
+<meta name="description" content="A pairs game with Ori, Adiel, Ella, Roni, a hen and a penguin.">
+<meta property="og:title" content="Oops, Ori! | Find the pairs"><meta property="og:description" content="A pairs game with Ori, Adiel, Ella, Roni, a hen and a penguin."><meta property="og:type" content="website"><meta property="og:image" content="https://oopsori.com/assets/img/share.jpg">
+<meta property="og:url" content="https://oopsori.com/pairs.html"><link rel="canonical" href="https://oopsori.com/pairs.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff3d4a">
+<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="p-pair">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+<div class="bar"><a class="logo" href="index.html" aria-label="Oops, Ori! Home"><span class="logo-t">Oops, Ori!</span></a>
+<button id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button>
+<nav id="nav" aria-label="Main"><a href="episodes.html">Episodes</a><a href="characters.html">Characters</a><a href="activities.html">Things to do</a><a class="grown" href="grown-ups.html">Grown-ups</a></nav>
+<button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
+<svg class="edge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffe14a" d="M0 0H1440V26C1180 66 980 50 700 34S220 14 0 50Z"/><path fill="#ff3d4a" d="M0 0H1440V14C1180 50 960 42 700 24S220 4 0 34Z"/><path class="line" d="M1440 26C1180 66 980 50 700 34S220 14 0 50"/></svg>
+</header>
+<main id="main">
+
+<section class="head play-head lilac"><div class="wrap"><h1>Find the pairs</h1><p class="sub" id="pairs-say" role="status">Turn over two cards. If they match, they stay.</p><div class="pick" role="group" aria-label="How many cards"><button data-n="4" aria-pressed="false">8 cards</button><button data-n="6" aria-pressed="true">12 cards</button><button data-n="8" aria-pressed="false">16 cards</button><button class="btn yellow" id="deal">Deal again</button></div><div id="table"></div></div></section>
+</main>
+<footer><div class="walk"><svg class="wave " viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#7fce5c" d="M0 50 C360 26 700 70 1440 40 L1440 91 L0 91 Z"/><path class="line" d="M0 50 C360 26 700 70 1440 40"/></svg><canvas id="parade" role="img" aria-label="Roni pulls Ori home in the red wagon. Ella, Adiel and five hens follow."></canvas></div>
+<div class="ground"><p class="bye">Mind the hens.</p><nav aria-label="Footer"><a href="episodes.html">Episodes</a><a href="characters.html">Characters</a><a href="activities.html">Things to do</a><a href="grown-ups.html">Grown-ups</a><a href="https://www.youtube.com/@OopsOriCartoon" rel="noopener">YouTube channel</a></nav><p class="c">© 2026 Oops, Ori!</p></div></footer>
+<div id="toast" role="status"></div>
+
+<script type="module" src="js/site.js"></script><script type="module" src="js/pairs.js"></script>
+</body>
+</html>
