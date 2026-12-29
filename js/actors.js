@@ -1,5 +1,6 @@
 import * as R from "./rig.js";
 import { play } from "./sound.js";
+import { t as T } from "./i18n.js";
 const { clamp, sm } = R;
 export const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -20,7 +21,7 @@ export class Actor {
     play(REACT[this.id].snd);
     return true;
   }
-  line(t) { const r = REACT[this.id]; return this.n >= 0 && t - this.pokeT < r.len + 0.9 ? r.say[this.n] : ""; }
+  line(t) { const r = REACT[this.id]; return this.n >= 0 && t - this.pokeT < r.len + 0.9 ? T(r.say[this.n]) : ""; }
   pose(t, look) {
     const id = this.id, k = t - this.pokeT, r = REACT[id], busy = k < r.len, still = calm.matches;
     const p = { x: this.x, y: this.y, rot: 0, sq: 1 + (still ? 0 : 0.012 * Math.sin(t * 2.3 + this.seed * 2)), eyes: "open", mouth: "smile", lx: 0, ly: 0, aL: 14, aR: 14, tL: null, tR: null, ph: t * 9 + this.seed, amp: this.walk };
@@ -67,7 +68,7 @@ export class Hen {
 export function bubble(ctx, x, y, text, px, u) {
   if (!text) return;
   ctx.save(); ctx.translate(x, y); ctx.scale(u, u);
-  ctx.font = `600 ${px}px Fredoka, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = `600 ${px}px Fredoka, Rubik, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   const w = ctx.measureText(text).width + px * 1.3, h = px * 1.9;
   ctx.beginPath(); ctx.roundRect(-w / 2, -h - px * 0.6, w, h, h / 2.4);
   ctx.fillStyle = "#fffdf5"; ctx.strokeStyle = R.INK; ctx.lineWidth = px * 0.24; ctx.lineJoin = "round"; ctx.stroke(); ctx.fill();

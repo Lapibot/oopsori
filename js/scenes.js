@@ -1,6 +1,7 @@
 import * as R from "./rig.js";
 import { Actor, Hen, Balloon, mount, wagon, bubble, calm } from "./actors.js";
 import { play } from "./sound.js";
+import { t as T, he } from "./i18n.js";
 const PI = Math.PI;
 
 const cloud = (c, x, y, s) => { c.fillStyle = "#fff"; c.beginPath(); c.arc(x, y, 46 * s, 0, PI * 2); c.arc(x + 56 * s, y - 20 * s, 58 * s, 0, PI * 2); c.arc(x + 122 * s, y, 44 * s, 0, PI * 2); c.roundRect(x - 46 * s, y - 2 * s, 212 * s, 48 * s, 24 * s); c.fill(); };
@@ -23,19 +24,19 @@ export function hero(cv) {
   const kids = [roni, ella, adiel], ball = new Balloon();
   const hens = [new Hen("W", 0, 62), new Hen("Gi", 0, 88), new Hen("K", 0, 40)];
   let wx = 0, narrow = false;
-  const place = (w, h, u, ox) => {
+  const place = (w, h, u, ox, flip) => {
     narrow = w < 820;
     const c = narrow ? 0 : -50;
     wx = c - 330; roni.x = c - 118; ella.x = c + 100; adiel.x = c + 318;
-    const L = -ox / u;
+    const L = -ox / u, at = (d) => (flip ? (w - ox) / u - d : L + d);
     [62, 88, 40].forEach((y, i) => (hens[i].y = narrow ? [48, 86, 28][i] / u : y));
-    hens[0].home = hens[0].x = narrow ? c - 250 : L + 190; hens[1].home = hens[1].x = narrow ? c - 60 : L + 640; hens[2].home = hens[2].x = narrow ? c + 90 : L + 400;
+    hens[0].home = hens[0].x = narrow ? c - 250 : at(190); hens[1].home = hens[1].x = narrow ? c - 60 : at(640); hens[2].home = hens[2].x = narrow ? c + 90 : at(400);
   };
   const S = mount(cv, {
     view: (w, h) => {
       const nar = w < 820, u = nar ? Math.min(w / 940, 0.8) : Math.min((w * 0.56) / 900, h / 760, 1.05);
-      const ox = nar ? w * 0.51 : Math.min(w - 455 * u, w * 0.71), oy = nar ? h - 146 : h - 165 * u; // on a phone the button gets the grass in front of them
-      place(w, h, u, ox);
+      const ox = nar ? w * 0.51 : he ? w + 112 * u - Math.min(w - 455 * u, w * 0.71) : Math.min(w - 455 * u, w * 0.71), oy = nar ? h - 146 : h - 165 * u; // on a phone the button gets the grass in front of them
+      place(w, h, u, ox, he && !nar);
       return { u, ox, oy };
     },
     frame: (t, dt, S) => {
@@ -128,8 +129,8 @@ export function button(el, sign, say) {
   el.addEventListener("click", () => {
     if (busy) return; busy = true;
     const list = calm.matches ? acts.filter((a, i) => i !== 2) : acts, a = list[n % list.length];
-    el.classList.add("down"); play("thump"); say(a.say); a.go(a.len);
+    el.classList.add("down"); play("thump"); say(T(a.say)); a.go(a.len);
     setTimeout(() => el.classList.remove("down"), 260);
-    setTimeout(() => { busy = false; sign.textContent = after[n % after.length]; n++; }, a.len * 1000);
+    setTimeout(() => { busy = false; sign.textContent = T(after[n % after.length]); n++; }, a.len * 1000);
   });
 }

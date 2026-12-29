@@ -1,6 +1,7 @@
 import * as R from "./rig.js";
 import { Actor } from "./actors.js";
 import { play } from "./sound.js";
+import { t as T } from "./i18n.js";
 const table = document.querySelector("#table"), say = document.querySelector("#pairs-say");
 const KIDS = { ori: 1.35, adiel: 1, ella: 1.06, roni: 1.1 };
 const FACES = ["ori", "adiel", "ella", "roni", "penguin", "hen", "balloon", "ginger"];
@@ -18,19 +19,19 @@ function deal() {
   open = []; lock = false; turns = 0; left = size; table.innerHTML = "";
   const deck = FACES.slice(0, size).flatMap((k) => [k, k]); for (let i = deck.length; i--; ) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
   deck.forEach((k, i) => {
-    const b = document.createElement("button"); b.className = "card"; b.setAttribute("aria-label", `Card ${i + 1}`);
+    const b = document.createElement("button"); b.className = "card"; b.setAttribute("aria-label", T("Card {0}", i + 1));
     b.innerHTML = "<span><b>?</b><canvas></canvas></span>"; face(b.querySelector("canvas"), k);
     b.addEventListener("click", () => flip(b, k, i)); table.append(b);
   });
 }
 function flip(b, k, i) {
   if (lock || b.classList.contains("up")) return;
-  b.classList.add("up"); b.setAttribute("aria-label", NAME[k]); play("pop2", 0.4); open.push([b, k, i]);
+  b.classList.add("up"); b.setAttribute("aria-label", T(NAME[k])); play("pop2", 0.4); open.push([b, k, i]);
   if (open.length < 2) return;
   turns++; const [x, y] = open; open = [];
-  if (x[1] === y[1]) { left--; setTimeout(() => { x[0].classList.add("done"); y[0].classList.add("done"); if (left) { play("giggle"); say.textContent = LINE[k]; } else { play("win"); say.textContent = `All the pairs, in ${turns} turns. Adiel would like it known that he was helping.`; } }, 380); return; }
-  lock = true; setTimeout(() => { for (const o of [x, y]) { o[0].classList.remove("up"); o[0].setAttribute("aria-label", `Card ${o[2] + 1}`); } lock = false; }, 1050);
+  if (x[1] === y[1]) { left--; setTimeout(() => { x[0].classList.add("done"); y[0].classList.add("done"); if (left) { play("giggle"); say.textContent = T(LINE[k]); } else { play("win"); say.textContent = T("All the pairs, in {0} turns. Adiel would like it known that he was helping.", turns); } }, 380); return; }
+  lock = true; setTimeout(() => { for (const o of [x, y]) { o[0].classList.remove("up"); o[0].setAttribute("aria-label", T("Card {0}", o[2] + 1)); } lock = false; }, 1050);
 }
 document.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => { size = +b.dataset.n; document.querySelectorAll("[data-n]").forEach((x) => x.setAttribute("aria-pressed", x === b)); deal(); }));
-document.querySelector("#deal").addEventListener("click", () => { play("whoosh", 0.4); say.textContent = "Turn over two cards. If they match, they stay."; deal(); });
+document.querySelector("#deal").addEventListener("click", () => { play("whoosh", 0.4); say.textContent = T("Turn over two cards. If they match, they stay."); deal(); });
 deal();

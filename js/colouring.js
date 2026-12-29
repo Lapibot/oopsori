@@ -18,7 +18,7 @@ function open(k) {
     fat = new Uint8Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (wall[y * W + x]) for (let b = Math.max(0, y - 2); b <= Math.min(H - 1, y + 2); b++) for (let a = Math.max(0, x - 2); a <= Math.min(W - 1, x + 2); a++) fat[b * W + a] = 1;
     show();
   };
-  art.src = `assets/colouring/${k}.png`; history.replaceState(null, "", "#" + k);
+  art.src = new URL(`../assets/colouring/${k}.png`, import.meta.url); history.replaceState(null, "", "#" + k);
 }
 // fill everything the tapped space can reach without crossing a line, then creep a little under the line
 function fill(x, y) {

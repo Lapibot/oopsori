@@ -6,7 +6,7 @@ export const soundOn = () => on;
 export function setSound(v) { on = v; try { localStorage.setItem("oops-sound", v ? "on" : "off"); } catch {} }
 export function play(name, vol = 0.6) {
   if (!on) return;
-  const a = (cache[name] ||= new Audio(`assets/sounds/${name}.mp3`));
+  const a = (cache[name] ||= new Audio(new URL(`../assets/sounds/${name}.mp3`, import.meta.url)));
   a.currentTime = 0; a.volume = vol;
   a.play().catch(() => {});
 }

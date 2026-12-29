@@ -1,0 +1,32 @@
+// The words that live in the drawings and games. Page text is translated when the site is built (tools/he.txt).
+export const he = document.documentElement.lang === "he";
+const HE = {
+  "Sound is on": "הצלילים פועלים", "Sound is off": "הצלילים כבויים", "Next: {0}": "הבא: {0}",
+  "Oops!": "אופס!", "Ba!": "בה!", "Mine!": "שלי!", "Hm.": "המממ.",
+  "That was very high.": "זה היה ממש גבוה.", "I am very brave.": "אני מאוד אמיץ.", "I meant to do that.": "עשיתי את זה בכוונה.",
+  "I have a plan.": "יש לי תוכנית.", "I have another plan.": "יש לי עוד תוכנית.", "It was a good plan.": "זאת הייתה תוכנית טובה.",
+  "We did say.": "אמרנו לכם.", "It says do not press.": "כתוב לא ללחוץ.", "Ori, no.": "אורי, לא.", "Again? Really?": "שוב? באמת?", "That was the button.": "זה היה הכפתור.", "Nobody ever reads the sign.": "אף אחד לא קורא את השלט.",
+  "Ori pressed the button. There are now some balloons.": "אורי לחצה על הכפתור. עכשיו יש קצת בלונים.",
+  "That was the hens. All five of them, twice.": "אלה היו התרנגולות. כל החמש, פעמיים.",
+  "Everything is upside down. It will pass.": "הכול הפוך. זה יעבור.",
+  "Ori pressed the light.": "אורי לחצה על האור.",
+  "Nobody ordered the penguins.": "אף אחד לא הזמין פינגווינים.",
+  "That was Ori's. She has another one.": "זה היה של אורי. יש לה עוד אחד.",
+  "Pop 20 balloons. Not the red one.": "מפוצצים 20 בלונים. לא את האדום.",
+  "Card {0}": "קלף {0}", "Turn over two cards. If they match, they stay.": "הופכים שני קלפים. אם הם זהים, הם נשארים.",
+  "Ori": "אורי", "Adiel": "עדיאל", "Ella": "אלה", "Roni": "רוני", "Penguin": "פינגווין", "White hen": "תרנגולת לבנה", "Red balloon": "בלון אדום", "Fluffy hen": "תרנגולת פלומתית",
+  "Two Oris. That is a lot of buttons.": "שתי אורי. זה המון כפתורים.",
+  "Two Adiels. Both of them are the bravest.": "שני עדיאל. שניהם הכי אמיצים.",
+  "Two Ellas. Now there are two plans.": "שתי אלה. עכשיו יש שתי תוכניות.",
+  "Two Ronis. Still very quiet.": "שתי רוני. עדיין מאוד שקט.",
+  "Two penguins. The fridge is getting full.": "שני פינגווינים. המקרר מתמלא.",
+  "Two hens. That leaves three.": "שתי תרנגולות. נשארו שלוש.",
+  "Two red balloons. Both are Ori's.": "שני בלונים אדומים. שניהם של אורי.",
+  "Two fluffy hens. Or one very fluffy hen.": "שתי תרנגולות פלומתיות. או אחת מאוד פלומתית.",
+  "All the pairs, in {0} turns. Adiel would like it known that he was helping.": "כל הזוגות, ב-{0} תורות. עדיאל מבקש לציין שהוא עזר.",
+  "It is on your list": "זה ברשימה שלכם", "Put it on my wish list": "להוסיף לרשימת המשאלות", "Take it off": "להוריד", "Take it off: {0}": "להוריד: {0}",
+  "Nothing on it yet. Ori has put four balloons on hers.": "עוד אין בה כלום. אורי שמה ברשימה שלה ארבעה בלונים.",
+  "One thing. Very sensible.": "דבר אחד. מאוד הגיוני.", "{0} things. Quite reasonable.": "{0} דברים. די סביר.", "{0} things. Oh dear.": "{0} דברים. אוי ואבוי.",
+  "My Oops, Ori! wish list": "רשימת המשאלות שלי מ-Oops, Ori!\u200e", "I would like: {0}. Please.": "אני רוצה: {0}. בבקשה.",
+};
+export const t = (s, v) => { if (he && s && !HE[s]) console.warn("no Hebrew:", s); return ((he && HE[s]) || s).replace("{0}", v); };

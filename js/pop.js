@@ -1,10 +1,12 @@
 import * as R from "./rig.js";
 import { Actor, mount, bubble, calm } from "./actors.js";
 import { play } from "./sound.js";
+import { t as T, he } from "./i18n.js";
 const COLS = ["#ffd23f", "#3b82f6", "#34b36b", "#b79cf2", "#ff7eb0", "#3ec6c0", "#ff8a2b"], GOAL = 20;
 const say = document.querySelector("#count"), won = document.querySelector("#won");
 const ori = new Actor("ori", 0), bs = [], bits = []; let n = 0, reds = 0, next = 0, over = false, started = 0;
 const words = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+const HEB = ["אחד", "שניים", "שלושה", "ארבעה", "חמישה", "שישה", "שבעה", "שמונה", "תשעה", "עשרה", "אחד עשר", "שנים עשר", "שלושה עשר", "ארבעה עשר", "חמישה עשר", "שישה עשר", "שבעה עשר", "שמונה עשר", "תשעה עשר", "עשרים"];
 let redNext = 5, oops = -99, oopsLine = "";
 // a few are already on their way up, so nobody has to wait
 const starters = (W) => [0.3, 0.55, 0.8].forEach((f, i) => bs.push({ x: W * f, y: -60 - ((i * 2) % 3) * 90, v: 100 + i * 12, col: COLS[i * 2], red: false, s: i * 2 }));
@@ -28,9 +30,9 @@ mount(document.querySelector("#pop"), {
     if (over) return; const i = bs.findLastIndex((b) => Math.hypot(p[0] - b.px, p[1] - b.y) < 84);
     if (i < 0) { if (ori.hit(p)) ori.poke(t); return; }
     const [b] = bs.splice(i, 1); bits.push({ x: b.px, y: b.y, col: b.col, t });
-    if (b.red) { play("cork"); reds++; oops = t; oopsLine = ["Oops!", "Mine!", "Oops!"][reds % 3]; say.textContent = "That was Ori's. She has another one."; return; }
-    play(n % 2 ? "pop" : "pop2"); n++; say.textContent = words[n - 1][0].toUpperCase() + words[n - 1].slice(1) + "!";
-    if (n >= GOAL) { over = true; play("win"); ori.pokeT = t; won.querySelector("p").textContent = reds ? `Twenty balloons! And ${reds === 1 ? "one" : words[Math.min(reds, 20) - 1]} of Ori's.` : "Twenty balloons! And you did not pop a single red one."; setTimeout(() => { won.hidden = false; won.querySelector("button").focus(); }, 700); }
+    if (b.red) { play("cork"); reds++; oops = t; oopsLine = T(["Oops!", "Mine!", "Oops!"][reds % 3]); say.textContent = T("That was Ori's. She has another one."); return; }
+    play(n % 2 ? "pop" : "pop2"); n++; say.textContent = he ? HEB[n - 1] + "!" : words[n - 1][0].toUpperCase() + words[n - 1].slice(1) + "!";
+    if (n >= GOAL) { over = true; play("win"); ori.pokeT = t; won.querySelector("p").textContent = he ? (reds ? `עשרים בלונים! ועוד ${HEB[Math.min(reds, 20) - 1]} של אורי.` : "עשרים בלונים! ואף לא אחד אדום.") : reds ? `Twenty balloons! And ${reds === 1 ? "one" : words[Math.min(reds, 20) - 1]} of Ori's.` : "Twenty balloons! And you did not pop a single red one."; setTimeout(() => { won.hidden = false; won.querySelector("button").focus(); }, 700); }
   },
 });
-won.querySelector("button").addEventListener("click", () => { n = reds = 0; over = false; bs.length = 0; started = 0; redNext = 5; won.hidden = true; say.textContent = "Pop 20 balloons. Not the red one."; });
+won.querySelector("button").addEventListener("click", () => { n = reds = 0; over = false; bs.length = 0; started = 0; redNext = 5; won.hidden = true; say.textContent = T("Pop 20 balloons. Not the red one."); });
